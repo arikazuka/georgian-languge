@@ -1,0 +1,400 @@
+```html
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>კუთხური სიტყვების საგანძური — ქართული ენის დიალექტები</title>
+
+  <!-- Google Fonts: Noto Sans Georgian & Noto Serif Georgian -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF7F2',
+            parchmentDark: '#F1EAE0',
+            wine: {
+              DEFAULT: '#7C2D3E',
+              dark: '#60212F',
+              light: '#9A3D51',
+              soft: '#F7ECEE'
+            },
+            gold: {
+              DEFAULT: '#C88A3B',
+              dark: '#9C6825',
+              soft: '#FBF3E4'
+            },
+            graphite: '#1F2421',
+            muted: '#5E6360',
+            emeraldDeep: {
+              DEFAULT: '#1F6E58',
+              soft: '#E9F5F1'
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'sans-serif'],
+            serif: ['"Noto Serif Georgian"', 'serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(31, 36, 33, 0.08), 0 2px 6px -1px rgba(31, 36, 33, 0.04)',
+            cardHover: '0 16px 32px -12px rgba(124, 45, 62, 0.14), 0 4px 10px -2px rgba(31, 36, 33, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1F2421;
+      font-family: 'Noto Sans Georgian', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pop-in {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-wine/15 selection:text-wine">
+
+  <!-- ==================== HEADER & NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-[#E6DDD0]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+
+        <!-- Brand + Learned Counter -->
+        <div class="flex items-center justify-between gap-3">
+          <button id="brandBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-wine text-parchment flex items-center justify-center shadow-sm group-hover:bg-wine-dark transition-colors shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                <path d="M8 7h8"></path>
+                <path d="M8 11h6"></path>
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-serif text-base sm:text-xl font-bold text-graphite leading-tight">
+                კუთხური სიტყვების საგანძური
+              </h1>
+              <p class="text-xs text-muted">ქართული ენის დიალექტების ინტერნეტრესურსი</p>
+            </div>
+          </button>
+
+          <!-- Learned Words Indicator (Mobile/Tablet visible here, Desktop also shown) -->
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-soft border border-[#EBD6B1] text-xs font-semibold text-gold-dark shrink-0">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span>ნასწავლი სიტყვები: <strong id="headerLearnedCount">0 / 26</strong></span>
+          </div>
+        </div>
+
+        <!-- 3 Navigation Tabs -->
+        <nav class="flex items-center bg-parchmentDark/90 p-1 rounded-2xl border border-[#E6DDD0] w-full lg:w-auto" role="tablist" aria-label="მთავარი მენიუ">
+          <button
+            data-tab="quiz"
+            role="tab"
+            aria-selected="true"
+            class="nav-tab flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-wine shadow-sm"
+          >
+            ქვიზი
+          </button>
+          <button
+            data-tab="dictionary"
+            role="tab"
+            aria-selected="false"
+            class="nav-tab flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-muted hover:text-graphite"
+          >
+            ლექსიკონი
+          </button>
+          <button
+            data-tab="about"
+            role="tab"
+            aria-selected="false"
+            class="nav-tab flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-muted hover:text-graphite whitespace-nowrap"
+          >
+            დიალექტების შესახებ
+          </button>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ==================== TAB 1: QUIZ ==================== -->
+    <section id="tab-quiz" class="tab-panel fade-in">
+
+      <!-- 1A. Quiz Setup Screen -->
+      <div id="quiz-setup" class="max-w-3xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-soft border border-[#EAE1D5] p-6 sm:p-10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wine-soft text-wine text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-wine"></span>
+              ინტერაქციული თამაში
+            </span>
+            <span class="text-xs font-semibold text-muted">
+              10 შემთხვევითი კითხვა რაუნდში
+            </span>
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-graphite mb-3 leading-snug">
+            შეამოწმე ქართული კუთხური სიტყვების ცოდნა
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed mb-8">
+            აირჩიე სასურველი რეჟიმი და დაიწყე თამაში. ყოველი სწორად გამოცნობილი სიტყვა ავტომატურად დაემატება შენს ნასწავლ სიტყვებს ლექსიკონში.
+          </p>
+
+          <!-- Mode Selection -->
+          <div class="mb-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-muted mb-3">
+              აირჩიე სათამაშო რეჟიმი
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" id="modeSelector">
+              <button type="button" data-mode="meaning" class="mode-card text-left p-5 rounded-2xl border-2 border-wine bg-wine-soft/50 transition-all hover:shadow-sm focus:outline-none">
+                <div class="font-serif font-bold text-graphite text-base mb-1.5">გამოიცანი მნიშვნელობა</div>
+                <p class="text-xs text-muted leading-relaxed">მოცემულია კუთხური სიტყვა და მისი კუთხე — აირჩიე სწორი მნიშვნელობა 4 ვარიანტიდან.</p>
+              </button>
+
+              <button type="button" data-mode="dialect" class="mode-card text-left p-5 rounded-2xl border-2 border-[#E6DDD0] bg-white hover:border-wine/40 transition-all hover:shadow-sm focus:outline-none">
+                <div class="font-serif font-bold text-graphite text-base mb-1.5">გამოიცანი კუთხე</div>
+                <p class="text-xs text-muted leading-relaxed">მოცემულია სიტყვა და მისი მნიშვნელობა — გამოიცანი რომელ დიალექტს მიეკუთვნება.</p>
+              </button>
+
+              <button type="button" data-mode="mixed" class="mode-card text-left p-5 rounded-2xl border-2 border-[#E6DDD0] bg-white hover:border-wine/40 transition-all hover:shadow-sm focus:outline-none">
+                <div class="font-serif font-bold text-graphite text-base mb-1.5">შერეული რეჟიმი</div>
+                <p class="text-xs text-muted leading-relaxed">ორივე ტიპის კითხვები ერთად — 10 შემთხვევითი კითხვა სრული გამოწვევისთვის.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Footer Controls -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-[#EFE8DE]">
+            <p class="text-xs text-muted">
+              კლავიატურა: <kbd class="px-1.5 py-0.5 rounded bg-parchmentDark border border-[#DCD2C3] text-graphite font-semibold">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-parchmentDark border border-[#DCD2C3] text-graphite font-semibold">4</kbd> პასუხი, <kbd class="px-1.5 py-0.5 rounded bg-parchmentDark border border-[#DCD2C3] text-graphite font-semibold">H</kbd> მინიშნება, <kbd class="px-1.5 py-0.5 rounded bg-parchmentDark border border-[#DCD2C3] text-graphite font-semibold">Enter</kbd> შემდეგი.
+            </p>
+            <button id="startQuizBtn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-wine hover:bg-wine-dark text-white font-semibold text-base shadow-md hover:shadow-lg transition-all active:scale-[0.99] flex items-center justify-center gap-2 shrink-0">
+              <span>თამაშის დაწყება</span>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B. Active Quiz Screen -->
+      <div id="quiz-active" class="hidden max-w-3xl mx-auto">
+        <!-- Top Status Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <button id="exitQuizBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-wine transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            რეჟიმის არჩევა
+          </button>
+
+          <div class="flex items-center gap-2.5">
+            <div class="px-3.5 py-1.5 rounded-full bg-white border border-[#E6DDD0] text-xs sm:text-sm font-semibold text-graphite shadow-sm">
+              ქულა: <span id="currentScore" class="text-wine font-bold">0</span>
+            </div>
+            <div class="px-3.5 py-1.5 rounded-full bg-gold-soft border border-[#EBD6B1] text-xs sm:text-sm font-semibold text-gold-dark flex items-center gap-1.5">
+              <span>სერია:</span>
+              <span id="currentStreak" class="font-bold">0</span>
+              <span aria-hidden="true">🔥</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mb-5">
+          <div class="flex justify-between text-xs font-semibold text-muted mb-1.5">
+            <span id="questionCounterText">კითხვა 1 / 10</span>
+            <span id="progressPercentText">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#EAE1D5] rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-wine rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="questionCard" class="bg-white rounded-3xl shadow-soft border border-[#EAE1D5] p-6 sm:p-9 pop-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="questionTypeBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-wine-soft text-wine text-xs font-semibold">
+                გამოიცანი მნიშვნელობა
+              </span>
+              <span id="questionDialectBadge" class="hidden inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold">
+              </span>
+            </div>
+
+            <button id="hintBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold-soft hover:bg-[#F5E5C6] text-gold-dark text-xs font-semibold transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>მინიშნება (H)</span>
+            </button>
+          </div>
+
+          <p id="questionPrompt" class="text-sm text-muted mb-2">რას ნიშნავს ეს კუთხური სიტყვა?</p>
+          <h3 id="questionWord" class="font-serif text-3xl sm:text-5xl font-bold text-graphite mb-3 tracking-tight">
+            —
+          </h3>
+
+          <div id="questionMeaningBox" class="hidden text-sm sm:text-base text-graphite bg-parchment px-4 py-3 rounded-2xl border border-[#EAE1D5] mb-4">
+          </div>
+
+          <!-- Hint Box -->
+          <div id="hintBox" class="hidden mb-5 px-4 py-3 rounded-2xl bg-gold-soft/85 border border-[#E7CFA2] text-sm text-[#7D5218] fade-in">
+            <span class="font-bold">მინიშნება: </span>
+            <span id="hintText"></span>
+          </div>
+
+          <!-- 4 Options -->
+          <div id="optionsContainer" class="grid grid-cols-1 gap-3 mt-5">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Instant Feedback Panel -->
+          <div id="feedbackPanel" class="hidden mt-6 p-5 rounded-2xl border fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div id="feedbackStatus" class="font-bold text-base flex items-center gap-2"></div>
+              <span id="feedbackDialectTag" class="px-3 py-1 rounded-full text-xs font-semibold"></span>
+            </div>
+            <p id="feedbackMeaning" class="text-sm sm:text-base text-graphite font-medium mb-2"></p>
+            <p id="feedbackExample" class="text-sm italic text-muted mb-2"></p>
+            <p id="feedbackNote" class="text-xs sm:text-sm text-muted leading-relaxed"></p>
+
+            <div class="mt-5 flex justify-end">
+              <button id="nextQuestionBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-wine hover:bg-wine-dark text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                <span id="nextBtnLabel">შემდეგი კითხვა</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C. Quiz Results Screen -->
+      <div id="quiz-results" class="hidden max-w-3xl mx-auto fade-in">
+        <div class="bg-white rounded-3xl shadow-soft border border-[#EAE1D5] p-6 sm:p-10 text-center">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-wine-soft text-wine flex items-center justify-center">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+              <path d="M4 22h16"></path>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            </svg>
+          </div>
+
+          <p class="text-xs font-bold uppercase tracking-widest text-gold mb-2">რაუნდი დასრულდა</p>
+          <h2 id="resultRank" class="font-serif text-2xl sm:text-3xl font-bold text-graphite mb-2">
+            დიალექტების მკვლევარი
+          </h2>
+          <p id="resultSummary" class="text-sm sm:text-base text-muted mb-6">
+            შენ გამოიცანი 10-დან 10 კითხვა
+          </p>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-8">
+            <div class="p-4 rounded-2xl bg-parchment border border-[#EAE1D5]">
+              <div id="resultScoreText" class="font-serif text-2xl sm:text-3xl font-bold text-wine">10/10</div>
+              <div class="text-xs text-muted mt-1">ქულა</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-parchment border border-[#EAE1D5]">
+              <div id="resultMaxStreak" class="font-serif text-2xl sm:text-3xl font-bold text-gold">0</div>
+              <div class="text-xs text-muted mt-1">მაქს. სერია</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-parchment border border-[#EAE1D5]">
+              <div id="resultLearnedTotal" class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep">0/26</div>
+              <div class="text-xs text-muted mt-1">ნასწავლი</div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+            <button id="playAgainBtn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-wine hover:bg-wine-dark text-white font-semibold text-sm sm:text-base shadow-md transition-all">
+              თავიდან თამაში
+            </button>
+            <button id="changeModeBtn" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-parchmentDark hover:bg-[#E6DDD0] text-graphite font-semibold text-sm sm:text-base border border-[#DCD2C3] transition-all">
+              რეჟიმის შეცვლა
+            </button>
+          </div>
+
+          <!-- Mistakes Review -->
+          <div id="mistakesSection" class="hidden text-left border-t border-[#EAE1D5] pt-6">
+            <h3 class="font-serif text-lg font-bold text-graphite mb-4 flex items-center gap-2">
+              <span>დაშვებული შეცდომების მიმოხილვა</span>
+              <span id="mistakesCountBadge" class="px-2.5 py-0.5 rounded-full bg-wine-soft text-wine text-xs font-sans font-bold"></span>
+            </h3>
+            <div id="mistakesList" class="space-y-3">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div id="perfectScoreMessage" class="hidden p-4 rounded-2xl bg-emeraldDeep-soft border border-[#C0E2D6] text-emeraldDeep text-sm font-medium">
+            შესანიშნავი შედეგია! არცერთი შეცდომა არ დაგიშვია — ქართული კუთხური სიტყვების ნამდვილი მცოდნე ხარ.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DICTIONARY ==================== -->
+    <section id="tab-dictionary" class="tab-panel hidden fade-in">
+      <!-- Search & Filter Panel -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#EAE1D5] shadow-soft mb-6">
+        <div class="flex flex-col md:flex-row md:items-center gap-3 mb-4">
+          <!-- Search Input -->
+          <div class="re
